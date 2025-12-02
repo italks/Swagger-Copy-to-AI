@@ -3,6 +3,8 @@
 <div align="center">
   <img src="imgs/1.png" alt="Swagger Copy to AI Screenshot" width="600" style="box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 8px;">
   <br><br>
+  
+  [English](./README.md) | [简体中文](./README_CN.md)
 </div>
 
 A powerful Chrome extension designed to extract and copy Swagger/OpenAPI specifications in a simplified JSON format. Optimized for developers using AI coding assistants (ChatGPT, Claude, Copilot, etc.), it helps you quickly provide accurate API context to LLMs without wasting tokens on unnecessary metadata.

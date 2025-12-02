@@ -3,6 +3,8 @@
 <div align="center">
   <img src="imgs/1.png" alt="Swagger Copy to AI Screenshot" width="600" style="box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 8px;">
   <br><br>
+  
+  [English](./README.md) | [简体中文](./README_CN.md)
 </div>
 
 这是一个强大的 Chrome 浏览器扩展，专为开发者设计，用于提取和复制 Swagger/OpenAPI 规范接口。它能生成精简优化后的 JSON 格式，非常适合直接投喂给 AI 编程助手（如 ChatGPT, Claude, Copilot 等），帮助你在不浪费 Token 的情况下提供准确的 API 上下文。
