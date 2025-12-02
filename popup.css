@@ -1,0 +1,312 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    margin: 0;
+    padding: 0;
+    width: 450px; /* Slightly wider */
+    height: 550px; /* Slightly taller */
+    background-color: #f4f6f8; /* Softer background */
+    color: #333;
+    font-size: 14px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+}
+
+header {
+    padding: 16px 20px;
+    background: linear-gradient(90deg, #1890ff 0%, #40a9ff 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(24, 144, 255, 0.15);
+    z-index: 10;
+}
+
+header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Controls Section */
+.controls {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: #fff;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* Custom Select Styling */
+#spec-select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+    transition: all 0.3s;
+    outline: none;
+    cursor: pointer;
+}
+
+#spec-select:hover {
+    border-color: #40a9ff;
+}
+
+#spec-select:focus {
+    border-color: #40a9ff;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+#status-msg {
+    font-size: 12px;
+    color: #8c8c8c;
+    display: block;
+    margin-top: 4px;
+}
+
+/* Search Input */
+#search-container {
+    padding: 0 20px 16px 20px;
+    background-color: #fff;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+#search-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: all 0.3s;
+    outline: none;
+    background-color: #fafafa;
+}
+
+#search-input:focus {
+    background-color: #fff;
+    border-color: #40a9ff;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+/* Results Area */
+#results-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+    background-color: #f4f6f8;
+}
+
+/* Scrollbar styling */
+#results-container::-webkit-scrollbar {
+    width: 6px;
+}
+#results-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+#results-container::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+}
+#results-container::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #999;
+    font-size: 14px;
+    gap: 10px;
+}
+
+/* Group Styles */
+.group-item {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: box-shadow 0.3s, transform 0.2s;
+}
+
+.group-item:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.group-header {
+    padding: 12px 16px;
+    background-color: #fff; /* Clean white header */
+    border-bottom: 1px solid #f0f0f0;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s;
+}
+
+.group-header:hover {
+    background-color: #fafafa;
+}
+
+.group-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #262626;
+}
+
+.group-count {
+    background: #e6f7ff;
+    color: #1890ff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.toggle-icon {
+    font-size: 10px;
+    color: #bfbfbf;
+    transition: transform 0.3s;
+}
+
+.group-item.expanded .toggle-icon {
+    transform: rotate(180deg);
+}
+
+.group-content {
+    display: none;
+    border-top: 1px solid #f0f0f0;
+}
+
+.group-item.expanded .group-content {
+    display: block;
+}
+
+/* Interface Item Styles */
+.interface-item {
+    padding: 10px 16px;
+    border-bottom: 1px solid #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.2s;
+}
+
+.interface-item:last-child {
+    border-bottom: none;
+}
+
+.interface-item:hover {
+    background-color: #fafafa;
+}
+
+.interface-info {
+    flex: 1;
+    min-width: 0;
+    margin-right: 12px;
+}
+
+.interface-path {
+    font-size: 13px;
+    font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+    color: #262626;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.interface-summary {
+    font-size: 12px;
+    color: #8c8c8c;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Method Badges - refined colors */
+.method-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-right: 8px;
+    text-transform: uppercase;
+    min-width: 36px;
+    height: 18px;
+    box-sizing: border-box;
+}
+
+.method-get { background-color: #e6f7ff; color: #096dd9; border: 1px solid #91d5ff; }
+.method-post { background-color: #f6ffed; color: #389e0d; border: 1px solid #b7eb8f; }
+.method-put { background-color: #fff7e6; color: #d46b08; border: 1px solid #ffd591; }
+.method-delete { background-color: #fff1f0; color: #cf1322; border: 1px solid #ffa39e; }
+.method-patch { background-color: #f9f0ff; color: #531dab; border: 1px solid #d3adf7; }
+
+/* Buttons */
+.btn-base {
+    border: 1px solid #d9d9d9;
+    background-color: #fff;
+    color: #595959;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    outline: none;
+}
+
+.btn-base:hover {
+    color: #40a9ff;
+    border-color: #40a9ff;
+    background-color: #fff;
+}
+
+.btn-base:active {
+    background-color: #f5f5f5;
+}
+
+.copy-btn {
+    padding: 4px 12px;
+    font-size: 12px;
+}
+
+.copy-group-btn {
+    padding: 3px 8px;
+    font-size: 11px;
+    border-radius: 4px;
+}
+
+/* Utility */
+.hidden {
+    display: none !important;
+}

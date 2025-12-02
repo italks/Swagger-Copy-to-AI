@@ -1,0 +1,46 @@
+{
+    "manifest_version": 3,
+    "name": "Swagger API 提取助手",
+    "version": "1.0",
+    "description": "复制OpenAI规范的接口描述给AI生成文件使用",
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Swagger API 提取助手",
+        "default_icon": {
+            "16": "icons/icon-16.png",
+            "48": "icons/icon-48.png"
+        }
+    },
+    "permissions": [
+        "clipboardWrite",
+        "activeTab",
+        "scripting"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_idle",
+            "all_frames": true
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "injected.js"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ],
+    "icons": {
+        "16": "icons/icon-16.png",
+        "48": "icons/icon-48.png",
+        "128": "icons/icon-128.png"
+    }
+}
